@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://z5meta.vercel.app/</loc>\n    <image:image>
+    <loc>https://z5meta.vercel.app/</loc>
+    <image:image>
       <image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc>
     </image:image>
 
@@ -19,7 +20,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://z5meta.vercel.app/about.html</loc>\n    <image:image>
+    <loc>https://z5meta.vercel.app/about.html</loc>
+    <image:image>
       <image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc>
     </image:image>
 

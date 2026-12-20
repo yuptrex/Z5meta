@@ -1,200 +1,78 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Z5META Skills — Web, Android, Embedded & Infrastructure</title>
-<meta name="description" content="Explore the technologies used in Z5META projects, including JavaScript, HTML, CSS, Kotlin, Firebase, ESP32, Arduino, MongoDB and deployment tools.">
-<link rel="canonical" href="https://z5meta.vercel.app/skills.html">
-<meta property="og:site_name" content="Z5META">
-<meta property="og:url" content="https://z5meta.vercel.app/skills.html">
-<meta property="og:image" content="https://z5meta.vercel.app/og-image.jpg">
-<meta property="og:image:alt" content="Z5META official brand and portfolio preview">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Z5META Skills">
-<meta name="twitter:description" content="Technology stack and development skills behind Z5META projects.">
-<meta name="twitter:image" content="https://z5meta.vercel.app/og-image.jpg">
-<script>
-  (function(){
-    var s = localStorage.getItem('z5meta-theme');
-    var t = s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', t);
-    document.documentElement.classList.replace('no-js','js');
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css-tokens.css">
-<link rel="stylesheet" href="css-base.css">
-<link rel="stylesheet" href="css-nav.css">
-<link rel="stylesheet" href="css-components.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233D3BFF'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Technology Stack | Z5META</title>
+  <meta name="description" content="Explore the technologies used across Z5META projects: JavaScript, Firebase, Kotlin, Jetpack Compose, ESP32, Arduino, C++ and infrastructure tools.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://z5meta.vercel.app/skills.html">
+  <meta name="theme-color" content="#080d19">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:site_name" content="Z5META">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://z5meta.vercel.app/skills.html">
+  <meta property="og:title" content="Technology Stack | Z5META">
+  <meta property="og:description" content="Explore the technologies used across Z5META projects: JavaScript, Firebase, Kotlin, Jetpack Compose, ESP32, Arduino, C++ and infrastructure tools.">
+  <meta property="og:image" content="https://z5meta.vercel.app/og-image.jpg">
+  <meta property="og:image:alt" content="Z5META official website and software portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Technology Stack | Z5META">
+  <meta name="twitter:description" content="Explore the technologies used across Z5META projects: JavaScript, Firebase, Kotlin, Jetpack Compose, ESP32, Arduino, C++ and infrastructure tools.">
+  <meta name="twitter:image" content="https://z5meta.vercel.app/og-image.jpg">
+  <meta name="twitter:image:alt" content="Z5META official website and software portfolio">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236aa7ff'/%3E%3Cstop offset='1' stop-color='%237b72ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230c1830'/%3E%3Cpath d='M12 17h40v8H27l-5 6 5 5h25v11H12v-8h25l5-6-5-5H12z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css-tokens.css">
+  <link rel="stylesheet" href="css-base.css">
+  <link rel="stylesheet" href="css-nav.css">
+  <link rel="stylesheet" href="css-components.css">
+  <script>
+    (function(){try{var v=localStorage.getItem('z5meta-theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();
+  </script>
+  
+  
 </head>
-<body class="has-tabbar">
-
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="topbar">
-  <a href="index.html" class="brand"><span class="brand-mark">Z5</span>Z5<span class="brand-sub">meta</span></a>
-  <nav class="topbar-links" aria-label="Primary">
-    <a class="topbar-link" data-nav-link="index.html" href="index.html">
-      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Z5META home">
+      <span class="brand-mark">Z5</span><span class="brand-word">Z5<span>META</span></span>
     </a>
-    <a class="topbar-link" data-nav-link="about.html" href="about.html">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>About
-    </a>
-    <a class="topbar-link" data-nav-link="projects.html" href="projects.html">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Projects
-    </a>
-    <a class="topbar-link is-active" data-nav-link="skills.html" href="skills.html">
-      <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg>Skills
-    </a>
-    <a class="topbar-link" data-nav-link="contact.html" href="contact.html">
-      <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>Contact
-    </a>
-  </nav>
-  <div class="topbar-actions">
-    <a href="contact.html" class="btn btn-primary cta-mini">Let's talk</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-    </button>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation"><a class="nav-link" data-nav-link="index.html" href="index.html">Home</a><a class="nav-link" data-nav-link="projects.html" href="projects.html">Projects</a><a class="nav-link" data-nav-link="skills.html" href="skills.html">Capabilities</a><a class="nav-link" data-nav-link="about.html" href="about.html">About</a><a class="nav-link" data-nav-link="contact.html" href="contact.html">Contact</a></nav>
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span class="theme-toggle-label">Theme</span></button>
+      <a class="button button-small button-primary header-cta" href="contact.html">Let's talk <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
-
-<main id="main" class="page-main">
-
-  <div class="page-header container">
-    <p class="eyebrow page-eyebrow">Skills</p>
-    <h1 class="page-title">What I build with.</h1>
-    <p class="page-lede">Four areas, one person running all of them — the stack changes, the habits don't.</p>
-  </div>
-
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="grid grid-2" style="gap: var(--sp-6);">
-
-        <div class="card reveal">
-          <h3 class="card-title" style="margin-bottom: var(--sp-4);">Web</h3>
-          <div class="skill-row">
-            <span class="skill-name">JavaScript</span>
-            <div class="skill-track"><div class="skill-fill" data-level="92"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Firebase</span>
-            <div class="skill-track"><div class="skill-fill" data-level="88"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">HTML / CSS</span>
-            <div class="skill-track"><div class="skill-fill" data-level="90"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Three.js</span>
-            <div class="skill-track"><div class="skill-fill" data-level="70"></div></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <h3 class="card-title" style="margin-bottom: var(--sp-4);">Android</h3>
-          <div class="skill-row">
-            <span class="skill-name">Kotlin</span>
-            <div class="skill-track"><div class="skill-fill" data-level="85"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Jetpack Compose</span>
-            <div class="skill-track"><div class="skill-fill" data-level="75"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Gradle</span>
-            <div class="skill-track"><div class="skill-fill" data-level="72"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">AI agent tooling</span>
-            <div class="skill-track"><div class="skill-fill" data-level="80"></div></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <h3 class="card-title" style="margin-bottom: var(--sp-4);">Embedded</h3>
-          <div class="skill-row">
-            <span class="skill-name">C / C++</span>
-            <div class="skill-track"><div class="skill-fill" data-level="78"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">ESP32 / Arduino</span>
-            <div class="skill-track"><div class="skill-fill" data-level="80"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">WiFi / BLE</span>
-            <div class="skill-track"><div class="skill-fill" data-level="70"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Sensor I/O</span>
-            <div class="skill-track"><div class="skill-fill" data-level="75"></div></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <h3 class="card-title" style="margin-bottom: var(--sp-4);">Infra &amp; Ops</h3>
-          <div class="skill-row">
-            <span class="skill-name">Render deploys</span>
-            <div class="skill-track"><div class="skill-fill" data-level="88"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">MongoDB Atlas</span>
-            <div class="skill-track"><div class="skill-fill" data-level="82"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Telegram Bot API</span>
-            <div class="skill-track"><div class="skill-fill" data-level="90"></div></div>
-          </div>
-          <div class="skill-row">
-            <span class="skill-name">Solo shipping cadence</span>
-            <div class="skill-track"><div class="skill-fill" data-level="95"></div></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
+<main id="main">
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">TOOLS &amp; TECHNOLOGIES <span class="eyebrow-divider">/</span> Z5META</p><h1>The stack behind<br><span class="gradient-text">the work.</span></h1><p class="page-lede">Four connected areas of development. The tools change from project to project; the goal is to choose a stack that fits the job.</p><div class="page-hero-line"><span>WEB</span><b>·</b><span>ANDROID</span><b>·</b><span>EMBEDDED</span><b>·</b><span>INFRASTRUCTURE</span></div></div></section>
+  <section class="section skills-section"><div class="container skills-grid">
+    <article class="skill-panel reveal"><div class="skill-panel-head"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8m-4-3v3"/></svg></span><span class="card-index">01 / WEB</span></div><h2>Web development</h2><p>Browser experiences, responsive interfaces and real-time application features.</p><div class="skill-chip-list"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Three.js</span><span>Firebase</span></div><div class="skill-panel-foot">INTERFACES · REALTIME · WEBGL</div></article>
+    <article class="skill-panel reveal"><div class="skill-panel-head"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span><span class="card-index">02 / ANDROID</span></div><h2>Android development</h2><p>Native mobile application work with structured UI, build tooling and AI-assisted features.</p><div class="skill-chip-list"><span>Kotlin</span><span>Jetpack Compose</span><span>Gradle</span><span>AI agent tooling</span></div><div class="skill-panel-foot">NATIVE APPS · MOBILE UX</div></article>
+    <article class="skill-panel reveal"><div class="skill-panel-head"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5"/></svg></span><span class="card-index">03 / EMBEDDED</span></div><h2>Embedded systems</h2><p>Firmware and connected-device concepts built around microcontrollers, sensors and wireless communication.</p><div class="skill-chip-list"><span>C / C++</span><span>ESP32</span><span>Arduino</span><span>Wi-Fi</span><span>BLE</span><span>Sensor I/O</span></div><div class="skill-panel-foot">FIRMWARE · HARDWARE · CONNECTIVITY</div></article>
+    <article class="skill-panel reveal"><div class="skill-panel-head"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span class="card-index">04 / INFRASTRUCTURE</span></div><h2>Infrastructure &amp; operations</h2><p>Deployment, data services and the supporting tools that connect projects to their users.</p><div class="skill-chip-list"><span>Render</span><span>MongoDB Atlas</span><span>Telegram Bot API</span><span>Firebase</span></div><div class="skill-panel-foot">DEPLOYMENT · DATA · INTEGRATION</div></article>
+  </div></section>
+  <section class="section stack-note-section"><div class="container"><div class="stack-note reveal"><div><p class="eyebrow">THE PRINCIPLE</p><h2>Tools serve the product.</h2><p>Not every project needs the biggest framework or the most complicated architecture. The aim is to keep the system understandable, dependable and ready to evolve.</p></div><div class="stack-note-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg><span>FIT THE<br>PROBLEM</span></div></div></div></section>
+  <section class="section"><div class="container"><div class="inline-cta reveal"><div><p class="eyebrow">EXPLORE IN CONTEXT</p><h2>See how the stack gets used.</h2><p>Browse the portfolio for real project examples.</p></div><a class="button button-primary" href="projects.html">Browse projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
-
 <footer class="site-footer">
-  <div class="container footer-row">
-    <p class="footer-note">© 2026 Z5meta — built by Zem.</p>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://instagram.com/z5meta" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://t.me/z5met" target="_blank" rel="noopener noreferrer">Telegram</a>
-    </nav>
+  <div class="container footer-main">
+    <div class="footer-brand-block">
+      <a class="brand" href="index.html"><span class="brand-mark">Z5</span><span class="brand-word">Z5<span>META</span></span></a>
+      <p>Independent software development across web, Android and embedded systems.</p>
+    </div>
+    <div class="footer-column"><p class="footer-title">Explore</p><a href="projects.html">Projects</a><a href="skills.html">Capabilities</a><a href="about.html">About Zem</a><a href="contact.html">Contact</a></div>
+    <div class="footer-column"><p class="footer-title">Connect</p><a href="https://instagram.com/z5meta" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://t.me/z5met" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="mailto:z5metaofficial@gmail.com">Email <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
+  <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Z5META. Built with intent.</span><a href="#top">Back to top ↑</a></div>
 </footer>
-
-<nav class="tabbar" aria-label="Primary mobile navigation">
-  <a class="tabbar-item" data-nav-link="index.html" href="index.html">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home
-  </a>
-  <a class="tabbar-item" data-nav-link="about.html" href="about.html">
-    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>About
-  </a>
-  <a class="tabbar-item" data-nav-link="projects.html" href="projects.html">
-    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Projects
-  </a>
-  <a class="tabbar-item is-active" data-nav-link="skills.html" href="skills.html">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg>Skills
-  </a>
-  <a class="tabbar-item" data-nav-link="contact.html" href="contact.html">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>Contact
-  </a>
-</nav>
-
-<script src="js-theme.js"></script>
-<script src="js-main.js"></script>
+<script src="js-theme.js" defer></script>
+<script src="js-main.js" defer></script>
 </body>
 </html>

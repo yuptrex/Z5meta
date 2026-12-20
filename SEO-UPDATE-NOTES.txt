@@ -1,0 +1,28 @@
+Z5META — SEO UPDATE NOTES
+========================
+
+This ZIP is a targeted SEO update of the supplied static HTML project.
+
+CHANGES MADE
+1. Updated page titles with clear, page-specific wording and natural Z5META branding.
+2. Refined meta descriptions to describe the actual content of each page.
+3. Added Open Graph title, description and locale metadata to all five HTML pages.
+4. Added an explicit robots directive allowing indexing and following links, with large image previews.
+5. Updated viewport metadata to preserve responsive mobile layout while allowing user zoom/accessibility.
+
+PRESERVED
+- Existing HTML page content and layout structure.
+- Existing CSS and JavaScript files.
+- All images and other assets, including the founder photo.
+- Existing canonical URLs.
+- Existing sitemap.xml and robots.txt.
+- Existing Google Search Console verification files.
+- All other files from the supplied ZIP.
+
+IMPORTANT
+- This package was created from the ZIP supplied in this conversation. It is not a live GitHub repository commit.
+- No Vercel deployment has been performed.
+- The explicit robots directive does not guarantee Google indexing.
+- After deployment, check the live homepage, each page's canonical, robots.txt and sitemap.xml.
+- Do not delete or replace Google verification files.
+- No CNAME file was added, removed or modified by this update.

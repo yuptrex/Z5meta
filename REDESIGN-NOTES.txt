@@ -1,0 +1,7 @@
+Z5META PROFESSIONAL REDESIGN
+
+A full responsive redesign of all five pages. See HANDOFF.md for page details, file changes, preserved assets and deployment checklist.
+
+The site remains static HTML/CSS/vanilla JS with no build step or required external runtime.
+
+The original founder portrait, project images, email addresses, social links, live project URLs, sitemap, robots file and existing Google verification file included in the source ZIP are preserved.

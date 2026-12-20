@@ -1,92 +1,47 @@
-/* ==========================================================================
-   Z5META — DESIGN TOKENS
-   Theme: modern software/product studio (not PCB/chip)
-   Light + dark via [data-theme]; system preference is the default.
-   ========================================================================== */
-
+/* Z5META design tokens — dark premium base, accessible light theme. */
 :root {
-  /* ---- Brand ---- */
-  --brand-indigo: #3D3BFF;
-  --brand-indigo-strong: #2A28D6;
-  --brand-teal: #FF6FB5;
-  --brand-gradient: linear-gradient(120deg, #3D3BFF 0%, #8A4DFF 55%, #FF6FB5 100%);
-
-  /* ---- Semantic (dark default) ---- */
-  --bg: #150F2B;
-  --bg-raised: #1C1540;
-  --bg-card: #211A4A;
-  --bg-card-hover: #2A2160;
-  --border: #0A0618;
-  --border-strong: #6C5CE0;
-
-  --text-primary: #F6F2FF;
-  --text-secondary: #C4BCEB;
-  --text-muted: #8E84C4;
-
-  --accent: var(--brand-indigo);
-  --accent-2: var(--brand-teal);
-  --accent-contrast: #FFFFFF;
-
-  --success: #34D399;
-  --warning: #FBBF24;
-  --danger: #FB7185;
-
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.24);
-  --shadow-md: 5px 5px 0 #FF6FB5;
-  --shadow-lg: 0 20px 48px rgba(0,0,0,0.4);
-  --shadow-glow: 7px 7px 0 #FFE066;
-
-  /* ---- Type ---- */
-  --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'DM Sans', sans-serif;
-
-  /* ---- Radius ---- */
-  --r-sm: 8px;
-  --r-md: 16px;
-  --r-lg: 26px;
-  --r-pill: 999px;
-
-  /* ---- Spacing scale ---- */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 24px;
-  --sp-6: 32px;
-  --sp-7: 48px;
-  --sp-8: 64px;
-  --sp-9: 96px;
-
-  /* ---- Motion ---- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 140ms;
-  --dur-mid: 280ms;
-  --dur-slow: 480ms;
-
-  /* ---- Layout ---- */
-  --nav-h-mobile: 64px;
-  --tabbar-h: 64px;
-  --content-max: 1180px;
+  color-scheme: dark;
+  --bg: #080d19;
+  --bg-deep: #060a13;
+  --surface: #0e1627;
+  --surface-raised: #121e32;
+  --surface-soft: #101a2c;
+  --line: rgba(154, 178, 218, .14);
+  --line-strong: rgba(154, 178, 218, .24);
+  --text: #edf3ff;
+  --muted: #9aa9c2;
+  --faint: #6e7d98;
+  --accent: #79aaff;
+  --accent-strong: #4e86f5;
+  --accent-violet: #9a8cff;
+  --cyan: #64dfd1;
+  --green: #70d6a1;
+  --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+  --shadow-soft: 0 12px 36px rgba(0, 0, 0, .17);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --container: 1160px;
+  --ease: cubic-bezier(.2,.75,.25,1);
 }
-
-/* ---- Light theme override ---- */
-[data-theme="light"] {
-  --bg: #EEE9FF;
-  --bg-raised: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #FFF7D6;
-  --border: #15102B;
-  --border-strong: #15102B;
-
-  --text-primary: #15102B;
-  --text-secondary: #463E6E;
-  --text-muted: #6F679B;
-
-  --accent-contrast: #FFFFFF;
-
-  --shadow-sm: 0 1px 2px rgba(20,22,31,0.06);
-  --shadow-md: 5px 5px 0 #3D3BFF;
-  --shadow-lg: 0 20px 48px rgba(20,22,31,0.12);
-  --shadow-glow: 7px 7px 0 #FF6FB5;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fc;
+  --bg-deep: #ebf0f8;
+  --surface: #ffffff;
+  --surface-raised: #f8faff;
+  --surface-soft: #edf3fc;
+  --line: rgba(35, 59, 97, .12);
+  --line-strong: rgba(35, 59, 97, .22);
+  --text: #101a2d;
+  --muted: #52627c;
+  --faint: #71809a;
+  --accent: #326fe0;
+  --accent-strong: #245dc6;
+  --accent-violet: #6d5bd6;
+  --cyan: #138f89;
+  --green: #178d5b;
+  --shadow: 0 24px 70px rgba(31, 54, 92, .12);
+  --shadow-soft: 0 12px 36px rgba(31, 54, 92, .08);
 }

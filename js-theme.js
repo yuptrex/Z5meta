@@ -1,28 +1,22 @@
 (function () {
   'use strict';
-  var STORAGE_KEY = 'z5meta-theme';
-
-  function getPreferredTheme() {
-    var stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  var key = 'z5meta-theme';
+  function preferred() {
+    try { var saved = localStorage.getItem(key); if (saved === 'dark' || saved === 'light') return saved; } catch (e) {}
+    return 'dark';
   }
-
-  function applyTheme(theme) {
+  function apply(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fc' : '#080d19');
   }
-
-  // Apply immediately (also mirrored inline in <head> to avoid flash)
-  applyTheme(getPreferredTheme());
-
+  apply(preferred());
   document.addEventListener('DOMContentLoaded', function () {
-    var toggles = document.querySelectorAll('.theme-toggle');
-    toggles.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme') || 'dark';
-        var next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        localStorage.setItem(STORAGE_KEY, next);
+    document.querySelectorAll('.theme-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem(key, next); } catch (e) {}
       });
     });
   });

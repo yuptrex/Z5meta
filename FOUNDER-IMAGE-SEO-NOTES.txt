@@ -1,0 +1,25 @@
+Z5META — FOUNDER IMAGE SEO UPDATE
+===================================
+
+This package builds on Z5META-SEO-Optimized.zip and uses the existing
+z5meta-owner.png image. No new portrait was introduced.
+
+CHANGES
+- Homepage WebSite JSON-LD publisher now identifies Zem as the founder
+  and includes the existing founder portrait as an ImageObject.
+- About-page Open Graph image alt text now correctly describes the
+  existing founder portrait.
+
+PRESERVED
+- Existing z5meta-owner.png file (not edited or replaced).
+- Existing About-page Person structured data.
+- Existing image sitemap entries for the founder portrait.
+- All website pages, layouts, CSS, JavaScript, images, canonical URLs,
+  robots.txt, sitemap.xml and Google verification file from the source ZIP.
+
+IMPORTANT
+- Structured data helps search engines understand the person and image,
+  but does not force Google to display the portrait in a branded search result.
+- Google chooses search-result images automatically.
+- Deploy this package before testing the live result.
+- No GitHub commit or Vercel deployment was performed.

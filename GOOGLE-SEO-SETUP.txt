@@ -1,0 +1,43 @@
+Z5META — FREE GOOGLE SEO DEPLOYMENT
+
+Official site: https://z5meta.vercel.app/
+
+WHAT WAS UPDATED
+- Added canonical URLs and improved page titles/descriptions to all five HTML pages.
+- Added Open Graph and Twitter metadata using absolute URLs.
+- Added WebSite structured data to the homepage.
+- Added descriptive alt text to key project images.
+- Added robots.txt and sitemap.xml, including image sitemap entries.
+- Removed the old CNAME file because it referenced z5meta.2bd.net, not the confirmed Vercel URL.
+
+DEPLOY
+1. Extract this ZIP.
+2. Deploy the contents of the Z5meta-main folder to the same Vercel project, keeping the files at the site root.
+3. After deployment, open:
+   https://z5meta.vercel.app/robots.txt
+   https://z5meta.vercel.app/sitemap.xml
+4. Both should display plain text/XML and load without a 404.
+
+GOOGLE SEARCH CONSOLE (FREE)
+1. Open https://search.google.com/search-console
+2. Add a URL-prefix property: https://z5meta.vercel.app/
+3. Verify ownership using an available method. If using HTML tag verification, add Google's exact meta tag inside <head> on every page or at least the verified homepage, then redeploy.
+4. In Search Console > Sitemaps, submit: sitemap.xml
+5. Use URL Inspection to inspect the homepage and click Request indexing.
+6. Repeat URL Inspection for about.html, projects.html, skills.html and contact.html.
+
+IMPORTANT
+- This prepares the site for crawling; it does not guarantee indexing, rankings, or image placement.
+- Keep the pages public and do not block Googlebot.
+- The Vercel address is usable; a paid domain is not required.
+- If z5meta.2bd.net is still actively used elsewhere, don't delete that hosting setup without checking. The CNAME was removed only from this Vercel-targeted project package.
+
+OWNER PHOTO ADDITION
+- Added z5meta-owner.png as the founder portrait.
+- Added it visibly to about.html with descriptive alt text.
+- Added Person structured data identifying Zem as founder of Z5META.
+- Added the portrait to the image sitemap.
+- About-page social preview metadata now uses the founder portrait.
+
+IMPORTANT IMAGE SEARCH NOTE
+Google chooses image thumbnails algorithmically. These changes make the portrait discoverable and associate it with Z5META, but cannot force Google to display it as the main image for every search.

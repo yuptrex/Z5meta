@@ -1,21 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://z5meta.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority>
-    <image:image><image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc><image:title>Zem, founder of Z5META</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-hero.png</image:loc><image:title>Z5META technology portfolio</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-csknights.png</image:loc><image:title>Clash of Super Knights</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-cuga.png</image:loc><image:title>Cuga Simulator</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-callu.png</image:loc><image:title>callU</image:title></image:image>
-  </url>
-  <url><loc>https://z5meta.vercel.app/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority>
-    <image:image><image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc><image:title>Zem, founder of Z5META</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-about.png</image:loc><image:title>About Z5META</image:title></image:image>
-  </url>
-  <url><loc>https://z5meta.vercel.app/projects.html</loc><changefreq>monthly</changefreq><priority>0.9</priority>
-    <image:image><image:loc>https://z5meta.vercel.app/img-cuga.png</image:loc><image:title>Cuga Simulator</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-csknights.png</image:loc><image:title>Clash of Super Knights</image:title></image:image>
-    <image:image><image:loc>https://z5meta.vercel.app/img-callu.png</image:loc><image:title>callU</image:title></image:image>
-  </url>
-  <url><loc>https://z5meta.vercel.app/skills.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://z5meta.vercel.app/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>https://z5meta.vercel.app/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc></image:image><image:image><image:loc>https://z5meta.vercel.app/img-csknights.png</image:loc></image:image><image:image><image:loc>https://z5meta.vercel.app/img-cuga.png</image:loc></image:image><image:image><image:loc>https://z5meta.vercel.app/img-callu.png</image:loc></image:image></url><url><loc>https://z5meta.vercel.app/about.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc></image:image></url><url><loc>https://z5meta.vercel.app/projects.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://z5meta.vercel.app/img-cuga.png</image:loc></image:image><image:image><image:loc>https://z5meta.vercel.app/img-csknights.png</image:loc></image:image><image:image><image:loc>https://z5meta.vercel.app/img-callu.png</image:loc></image:image></url><url><loc>https://z5meta.vercel.app/skills.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://z5meta.vercel.app/contact.html</loc><lastmod>2026-12-20</lastmod></url></urlset>

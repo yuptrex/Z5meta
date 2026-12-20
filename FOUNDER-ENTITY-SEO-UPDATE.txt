@@ -1,0 +1,10 @@
+Z5META FOUNDER ENTITY SEO UPDATE
+
+This update strengthens structured data without changing the visual design.
+- About page: Person entity for Zem, with a stable @id and the existing founder portrait.
+- Homepage: Organization entity for Z5META, linked to the founder.
+- Homepage WebSite publisher: references the Z5META Organization entity.
+- Existing image, page URLs, sitemap, robots.txt, Google verification file, styles and scripts are preserved.
+
+Structured data helps search engines understand the relationship; it does not guarantee a photo or knowledge panel in Google results.
+Deploy by replacing the matching files in the existing GitHub repository. Preserve any extra verification files or Vercel configuration already in the repository.

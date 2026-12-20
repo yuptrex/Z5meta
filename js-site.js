@@ -1,0 +1,8 @@
+(()=>{'use strict';const d=document,h=d.documentElement,$=(s)=>[...d.querySelectorAll(s)];
+$('.tg').forEach(b=>b.addEventListener('click',()=>{const t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('z5meta-theme',t)}catch(e){}}));
+const rv=$('.rv');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rv.forEach(e=>io.observe(e))}else rv.forEach(e=>e.classList.add('in'));
+$('.chips button').forEach(b=>b.addEventListener('click',()=>{$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$('[data-c]').forEach(c=>{c.hidden=f!=='all'&&c.dataset.c!==f})}));
+const fm=d.getElementById('cf');if(fm)fm.addEventListener('submit',e=>{e.preventDefault();if(!fm.reportValidity())return;const n=fm.name.value.trim(),m=fm.email.value.trim(),t=fm.message.value.trim();location.href='mailto:frosternx@gmail.com?subject='+encodeURIComponent('Message from '+n+' via Z5META')+'&body='+encodeURIComponent(t+'\n\n'+n+'\n'+m)});
+$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const o=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent=o,1600)}));
+const pf=d.querySelector('.pf');if(pf&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){pf.addEventListener('pointermove',e=>{const r=pf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pf.style.transform='perspective(1000px) rotateY('+x*6+'deg) rotateX('+-y*6+'deg)'});pf.addEventListener('pointerleave',()=>pf.style.transform='')}
+})();

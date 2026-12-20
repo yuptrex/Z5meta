@@ -1,28 +1,43 @@
-Z5META — GOOGLE SEARCH & DEPLOYMENT NOTES
-========================================
+Z5META — FREE GOOGLE SEO DEPLOYMENT
 
-LIVE SITE
-https://z5meta.vercel.app/
+Official site: https://z5meta.vercel.app/
 
-PROJECT TYPE
-Static HTML, CSS and vanilla JavaScript. No build command or package install is required for the site files in this package.
+WHAT WAS UPDATED
+- Added canonical URLs and improved page titles/descriptions to all five HTML pages.
+- Added Open Graph and Twitter metadata using absolute URLs.
+- Added WebSite structured data to the homepage.
+- Added descriptive alt text to key project images.
+- Added robots.txt and sitemap.xml, including image sitemap entries.
+- Removed the old CNAME file because it referenced z5meta.2bd.net, not the confirmed Vercel URL.
 
-BEFORE DEPLOYMENT
-1. Compare this package with the current GitHub repository.
-2. Preserve every Google Search Console verification file already in GitHub, including any token file not included in this package.
-3. Preserve any project-specific Vercel configuration or domain files already in GitHub.
-4. Copy the website files into the repository root and commit to the Vercel-connected branch.
+DEPLOY
+1. Extract this ZIP.
+2. Deploy the contents of the Z5meta-main folder to the same Vercel project, keeping the files at the site root.
+3. After deployment, open:
+   https://z5meta.vercel.app/robots.txt
+   https://z5meta.vercel.app/sitemap.xml
+4. Both should display plain text/XML and load without a 404.
 
-AFTER DEPLOYMENT
-1. Check the homepage and all four .html pages in Chrome.
-2. Check https://z5meta.vercel.app/robots.txt
-3. Check https://z5meta.vercel.app/sitemap.xml
-4. In Search Console, open URL Inspection for the homepage and About page.
-5. Confirm Google-selected canonical URLs match the page URLs.
-6. Monitor Pages / Indexing and allow Google time to crawl and evaluate the updated pages.
-
-FOUNDER IMAGE
-The existing z5meta-owner.png is used on the homepage and About page, referenced in Person structured data, and included in the image sitemap. Google decides whether it displays this image for a brand search; metadata cannot force a particular search-result image.
+GOOGLE SEARCH CONSOLE (FREE)
+1. Open https://search.google.com/search-console
+2. Add a URL-prefix property: https://z5meta.vercel.app/
+3. Verify ownership using an available method. If using HTML tag verification, add Google's exact meta tag inside <head> on every page or at least the verified homepage, then redeploy.
+4. In Search Console > Sitemaps, submit: sitemap.xml
+5. Use URL Inspection to inspect the homepage and click Request indexing.
+6. Repeat URL Inspection for about.html, projects.html, skills.html and contact.html.
 
 IMPORTANT
-A successful sitemap submission or live URL test does not guarantee indexing or ranking. Avoid repeated manual indexing requests when the Search Console quota is exhausted. This ZIP does not itself commit to GitHub or deploy to Vercel.
+- This prepares the site for crawling; it does not guarantee indexing, rankings, or image placement.
+- Keep the pages public and do not block Googlebot.
+- The Vercel address is usable; a paid domain is not required.
+- If z5meta.2bd.net is still actively used elsewhere, don't delete that hosting setup without checking. The CNAME was removed only from this Vercel-targeted project package.
+
+OWNER PHOTO ADDITION
+- Added z5meta-owner.png as the founder portrait.
+- Added it visibly to about.html with descriptive alt text.
+- Added Person structured data identifying Zem as founder of Z5META.
+- Added the portrait to the image sitemap.
+- About-page social preview metadata now uses the founder portrait.
+
+IMPORTANT IMAGE SEARCH NOTE
+Google chooses image thumbnails algorithmically. These changes make the portrait discoverable and associate it with Z5META, but cannot force Google to display it as the main image for every search.

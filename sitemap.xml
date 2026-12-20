@@ -3,10 +3,6 @@
   <url>
     <loc>https://z5meta.vercel.app/</loc>
     <image:image>
-      <image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc>
-    </image:image>
-
-    <image:image>
       <image:loc>https://z5meta.vercel.app/img-hero.png</image:loc>
     </image:image>
     <image:image>
@@ -21,10 +17,6 @@
   </url>
   <url>
     <loc>https://z5meta.vercel.app/about.html</loc>
-    <image:image>
-      <image:loc>https://z5meta.vercel.app/z5meta-owner.png</image:loc>
-    </image:image>
-
     <image:image>
       <image:loc>https://z5meta.vercel.app/img-about.png</image:loc>
     </image:image>

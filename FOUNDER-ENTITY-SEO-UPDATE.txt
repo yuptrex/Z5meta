@@ -1,7 +1,7 @@
 Z5META FOUNDER ENTITY SEO UPDATE
 
 This update strengthens structured data without changing the visual design.
-- About page: Person entity for Zem, with a stable @id and the existing founder portrait.
+- About page: Person entity for Zameer, with a stable @id and the existing founder portrait.
 - Homepage: Organization entity for Z5META, linked to the founder.
 - Homepage WebSite publisher: references the Z5META Organization entity.
 - Existing image, page URLs, sitemap, robots.txt, Google verification file, styles and scripts are preserved.

@@ -35,7 +35,7 @@ IMPORTANT
 OWNER PHOTO ADDITION
 - Added z5meta-owner.png as the founder portrait.
 - Added it visibly to about.html with descriptive alt text.
-- Added Person structured data identifying Zem as founder of Z5META.
+- Added Person structured data identifying Zameer as founder of Z5META.
 - Added the portrait to the image sitemap.
 - About-page social preview metadata now uses the founder portrait.
 

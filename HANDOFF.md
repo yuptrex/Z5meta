@@ -15,7 +15,7 @@ Any AI assistant (Claude, GPT, Gemini, etc.) picking up this project mid-stream.
 
 The original 5-phase build (see design system below for what was replaced) used
 a PCB/circuit-board visual language — copper-etched text, IC-chip cards, pin
-headers, animated SVG traces. **Zem asked for a full pivot** away from that:
+headers, animated SVG traces. **Zameer asked for a full pivot** away from that:
 
 - **New theme:** modern SaaS/software-product look — clean cards, soft
   shadows, indigo→teal gradient accents. No chip/circuit imagery anywhere.
@@ -53,7 +53,7 @@ headers, animated SVG traces. **Zem asked for a full pivot** away from that:
 
 ---
 
-## 2. DESIGN SYSTEM (v2 — LOCKED, do not deviate without asking Zem)
+## 2. DESIGN SYSTEM (v2 — LOCKED, do not deviate without asking Zameer)
 
 **Concept:** modern software/product studio — the kind of visual language a
 polished SaaS dashboard or dev-tool landing page uses. Deliberately NOT
@@ -140,14 +140,14 @@ class + `data-nav-link` targets in both the topbar and tabbar nav.
   `CONTACT_EMAIL` const) — same as v1. Brand address
   `z5metaofficial@gmail.com` is shown as a separate channel card on
   `contact.html`, not wired into the form. Same open question as v1: confirm
-  with Zem if the brand address should be the form target instead.
+  with Zameer if the brand address should be the form target instead.
 - Project content (Mpro/TextPro, TextPro Android, TicTacITZ, Camuz, Three.js
   experiments, Cuga Simulator, RPG bot, photo-styling bot, dual-ESP32 concept)
   was pulled from known project history — real project names/descriptions,
-  not placeholders. If Zem has more recent status changes (e.g. Cuga Simulator
+  not placeholders. If Zameer has more recent status changes (e.g. Cuga Simulator
   ships), update the `.project-status` badge class
   (`status-shipped`/`status-active`) and copy in `projects.html`.
-- **Live deploy links (added, confirmed by Zem):**
+- **Live deploy links (added, confirmed by Zameer):**
   - TextPro (web/Mpro card) → `https://text5pro.vercel.app`
   - TicTacITZ → `https://1tic.vercel.app`
   - Camuz (new card, quick-snap camera web app — category `web`) →
@@ -157,14 +157,14 @@ class + `data-nav-link` targets in both the topbar and tabbar nav.
     (`target="_blank" rel="noopener noreferrer"`). Other cards (TextPro
     Android, Three.js experiments, Cuga Simulator, RPG bot, photo-styling
     bot, dual-ESP32) have no live link yet since they're not deployed
-    standalone — add the same `.card-live-link` markup if/when Zem shares
+    standalone — add the same `.card-live-link` markup if/when Zameer shares
     URLs for those too.
   - Camuz's description ("quick-snap camera web app") is inferred from the
-    name + Zem's one-line framing only — no deeper feature list was given.
-    Flag to Zem to confirm/expand if they want more detail than the current
+    name + Zameer's one-line framing only — no deeper feature list was given.
+    Flag to Zameer to confirm/expand if they want more detail than the current
     one-sentence description.
 - Skill percentages in `skills.html` are reasonable estimates based on
-  project history depth, not measured — flag to Zem if they want to
+  project history depth, not measured — flag to Zameer if they want to
   self-rate instead.
 - No OG image / social preview asset carried over from v1 — v1's
   `assets/og-image.svg` was PCB-themed and doesn't fit the new visual
@@ -175,7 +175,7 @@ class + `data-nav-link` targets in both the topbar and tabbar nav.
   square) same pattern as v1 used for its circuit-node favicon.
 - Domain/canonical URL not set — v1 used a placeholder `z5meta.dev`, this
   version doesn't set `rel="canonical"` at all yet. Confirm real domain with
-  Zem before adding it back.
+  Zameer before adding it back.
 
 ---
 
@@ -186,13 +186,13 @@ class + `data-nav-link` targets in both the topbar and tabbar nav.
 - No automated tests for the mailto contact form — manually reasoned through
   the encode/decode logic only.
 - `about.html` timeline is short (3 entries) — could be expanded with more
-  specific dates/milestones if Zem wants a fuller career narrative.
+  specific dates/milestones if Zameer wants a fuller career narrative.
 - Consider adding real screenshots/preview images to project cards once
-  Zem has some to share — currently text/icon only, no visual project
+  Zameer has some to share — currently text/icon only, no visual project
   previews.
 
 ---
-## v3 RESTYLE (Zem asked for a less generic, more "human" look)
+## v3 RESTYLE (Zameer asked for a less generic, more "human" look)
 - Fonts now Bricolage Grotesque (display) + DM Sans (body). Mono/uppercase labels removed.
 - Palette: violet-black / lilac, accents ultramarine #3D3BFF, pink #FF6FB5, highlighter yellow #FFE066.
 - Sticker style: 2px borders, hard offset shadows, slight rotations, staggered home cards, yellow marquee strip on home.

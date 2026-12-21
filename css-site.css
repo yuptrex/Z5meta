@@ -110,3 +110,13 @@ footer{padding:48px 0 36px;background:var(--bg2);border-top:1px solid var(--line
 .lt>.wrap{position:relative}.lt::before{content:"";position:absolute;right:-140px;top:-140px;width:440px;height:440px;border-radius:50%;background:conic-gradient(from 90deg,var(--pink),var(--ora),var(--tur),var(--blue),var(--pink));opacity:.2;animation:sp 28s linear infinite}
 @media(max-width:699px){.lt::before{display:none}}
 .cf{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:300;animation:cf .85s var(--e) forwards}@keyframes cf{from{transform:translate(-50%,-50%)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(260deg) scale(.2);opacity:0}}
+
+
+/* Z5META image logo */
+.logo { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
+.logo-image { display: block; width: 54px; height: 54px; object-fit: contain; border-radius: 50%; }
+.logo-image-footer { width: 64px; height: 64px; }
+@media (max-width: 700px) {
+  .logo-image { width: 46px; height: 46px; }
+  .logo-image-footer { width: 58px; height: 58px; }
+}

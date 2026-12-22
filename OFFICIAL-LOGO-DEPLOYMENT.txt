@@ -1,0 +1,16 @@
+Z5META OFFICIAL LOGO UPDATE
+
+This package is based on the uploaded Z5META-html-login project.
+The supplied official Z5META logo has replaced the previous z5meta-logo.png.
+The same logo is provided in favicon sizes and favicon.ico.
+All HTML pages now reference the updated favicon assets.
+
+Deploy:
+1. Extract this ZIP.
+2. Upload/deploy the contents of this folder to the existing Vercel project root.
+3. Confirm:
+   https://z5meta.vercel.app/z5meta-logo.png
+   https://z5meta.vercel.app/favicon.ico
+   https://z5meta.vercel.app/z5meta-icon-192.png
+
+Google may take time to refresh the favicon in Search results after deployment.

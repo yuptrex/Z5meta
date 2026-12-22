@@ -22,7 +22,13 @@ header{display:flex;gap:16px;align-items:center;padding:12px 24px;border-bottom:
 #toast{position:fixed;right:20px;bottom:96px;max-width:min(360px,90vw);margin:0;padding:12px 16px;border-radius:10px;background:var(--card);border:2px solid var(--ok);box-shadow:0 8px 30px #0006}#toast.bad{border-color:var(--bad)}
 @media(min-width:761px){aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
 @media(max-width:760px){.cols{grid-template-columns:1fr;padding:12px}.pic{grid-template-columns:1fr}.card{padding:16px}header{padding:12px;gap:10px}header b{font-size:13px}}
-</style></head><body>
+</style><link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="/z5meta-icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/z5meta-icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/z5meta-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/z5meta-icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/z5meta-icon-192.png">
+</head><body>
 <main id="gate" hidden><form id="login" class="card"><img src="/z5meta-logo.png" alt="Z5META"><h1>Sign in to your blog</h1><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><label class="check"><input type="checkbox" id="show"> Show password</label><button class="main">Sign in</button><a href="/">Back to website</a></form></main>
 <div id="dash" hidden><header><a href="/"><img src="/z5meta-logo.png" alt="Z5META home"></a><b>Blog dashboard</b><a href="/blog/" target="_blank" rel="noopener">View blog</a><button id="out" type="button">Sign out</button></header>
 <div class="cols"><aside><button id="new" type="button" class="main">New post</button><ul id="list"></ul></aside>

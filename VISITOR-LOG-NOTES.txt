@@ -1,0 +1,4 @@
+Visitor logging
+js-visitor-log.js sends one visit per browser session to /visit
+(visit-server.js), which forwards it to a private Telegram chat.
+The bot token and channel ID are set inside visit-server.js.

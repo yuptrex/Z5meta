@@ -11,7 +11,7 @@ if(!r.ok)return;
 const d=await r.json(),n=Number(counted?d.fields.count.integerValue:d.writeResults[0].transformResults[0].integerValue);
 try{sessionStorage.setItem('z5visit','1')}catch(e){}
 const p=document.createElement('p');
-p.textContent=n.toLocaleString('en-IN')+(n===1?' visit':' visits');
+p.textContent=n.toLocaleString('en-IN');
 p.style.cssText='margin:16px 0 0;text-align:center;font-size:11px;opacity:.65';
 host.append(p);
 }catch(e){}

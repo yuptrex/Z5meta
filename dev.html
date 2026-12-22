@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z5META DEV Studio · Private Publishing</title><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="/dev.css"></head><body><main class="dev-shell">
+<header class="dev-top"><a href="/" class="brand">Z5META <span>DEV STUDIO</span></a><a href="/blog/" class="back">View public blog ↗</a></header>
+<section id="loginPanel" class="panel login-panel"><div class="orb">✦</div><p class="eyebrow">PRIVATE WORKSPACE</p><h1>Welcome back.</h1><p class="muted">Sign in to manage the Z5META journal.</p>
+<form id="loginForm"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Secure sign in <span>→</span></button><p id="loginMsg" class="message" role="status"></p></form></section>
+<section id="editorPanel" hidden><div class="dash-head"><div><p class="eyebrow">CONTENT WORKSPACE</p><h1>Publish a story<span>.</span></h1><p class="muted">Create a permanent, search-friendly article for Z5META.</p></div><button id="logout" class="quiet">Sign out</button></div>
+<form id="postForm" class="panel editor">
+<div class="field-grid"><label>Article title<input name="title" maxlength="110" placeholder="A clear, useful article title" required></label><label>Category<input name="category" maxlength="45" placeholder="Web Development" required></label></div>
+<label>Short description<textarea name="description" maxlength="240" rows="2" placeholder="Explain what readers will learn…" required></textarea></label>
+<label>Featured image<input id="image" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG or WebP · up to 3 MB · use an image you own or have permission to publish.</small></label>
+<div id="imagePreview" class="preview" hidden><img id="previewImg" alt="Selected featured image preview"><span id="fileName"></span></div>
+<label>Featured image alternative text<input name="alt" maxlength="160" placeholder="Describe what the image shows" required></label>
+<label>Additional article images<input id="extraImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Upload more images to display inside this article and include each image URL in the image sitemap. Combined size of all images must stay under 2.8 MB; up to 8 additional images.</small></label>
+<label>Additional image descriptions<textarea id="extraAlts" rows="3" placeholder="One accurate image description per line, in the same order as the uploaded images."></textarea><small>Write one descriptive alt text per uploaded image. Do not stuff keywords.</small></label>
+<label>Article content<textarea name="content" rows="13" placeholder="Write your article here. Use blank lines between paragraphs.&#10;&#10;You can use ## Heading for section headings." required></textarea><small>Plain text with optional ## headings. This is safely converted into article HTML.</small></label>
+<div class="publish-row"><p id="publishMsg" class="message" role="status">Publishing creates an individual HTML page and updates the blog listing and sitemap.</p><button class="primary" id="publishBtn" type="submit">Publish article ↗</button></div>
+</form></section></main><script src="/dev.js" defer></script></body></html>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /dev.html
+Disallow: /api/
 
 Sitemap: https://z5meta.vercel.app/sitemap.xml

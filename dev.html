@@ -1,27 +1,100 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DEV | Z5META</title><link rel="stylesheet" href="/css-site.css"><link rel="stylesheet" href="/blog.css"></head><body><main class="bm ed">
-<p><a href="/">Back to Z5META</a></p><p id="msg" role="status"></p>
-<form id="login" hidden><h1>DEV sign in</h1><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><label>GitHub token<input name="token" type="password" autocomplete="off" required></label><button>Sign in</button></form>
-<section id="dash" hidden><h1>Blog dashboard</h1><div class="row"><button id="new">New post</button><button id="out">Sign out</button></div><div id="list"></div>
-<form id="f"><label>Title<input name="title" required></label><label>URL slug<input name="slug" required></label><label>Category<input name="category"></label><label>Description<textarea name="summary" rows="3"></textarea></label><label>Full content (blank line between paragraphs, ## for headings)<textarea name="content" rows="14"></textarea></label><label>SEO title<input name="seoTitle" maxlength="70"></label><label>Meta description<textarea name="metaDescription" maxlength="170"></textarea></label>
-<label>Add images (the first is featured)<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label><div id="imgs"></div><label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label><button id="save">Save post</button></form></section></main>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Blog dashboard | Z5META</title><link rel="icon" href="/z5meta-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700&display=swap">
+<script>try{var t=localStorage.getItem('z5meta-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--card:#0e1627;--text:#edf3ff;--muted:#9aa9c2;--line:#27354f;--accent:#79aaff;--on:#06122b;--bad:#ff8f8f;--ok:#70d6a1}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f7fc;--card:#fff;--text:#111c33;--muted:#53617c;--line:#d3ddee;--accent:#2b62d9;--on:#fff;--bad:#b3261e;--ok:#14734a}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+h1{font:700 22px Sora,system-ui,sans-serif;margin:0 0 18px}a{color:var(--accent)}ul{list-style:none;margin:0;padding:0}
+input,textarea,button{font:inherit;color:inherit}input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-weight:400}
+textarea{resize:vertical}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input.miss{border-color:var(--bad)}
+label{display:block;margin-bottom:18px;font-weight:600}small{display:block;color:var(--muted);font-weight:400;margin-top:4px;overflow-wrap:anywhere}
+button{cursor:pointer;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:none}button:disabled{opacity:.5;cursor:wait}
+.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}.danger{color:var(--bad);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+#gate{min-height:100vh;display:grid;place-items:center;padding:16px}#login{width:min(380px,100%)}#login>img{height:40px;margin-bottom:12px}#login .main{width:100%;margin-bottom:14px}.check{font-weight:400}
+header{display:flex;gap:16px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}header img{height:30px;display:block}header b{margin-right:auto}
+.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;max-width:1150px;margin:auto;padding:24px;align-items:start}
+#new{width:100%;margin-bottom:12px}.item{display:flex;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:8px;background:var(--card)}.item.on{border-color:var(--accent)}.item img,.item i{width:56px;height:44px;object-fit:cover;border-radius:6px;background:var(--line);flex:none}.item span{min-width:0}.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}small.published{color:var(--ok)}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;position:relative}#drop span{display:block;color:var(--muted);font-weight:400}#drop input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}#drop:focus-within,#drop.over{border-color:var(--accent)}
+.pic{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;margin-bottom:18px}.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.pic label{margin:4px 0 8px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.bar{position:sticky;bottom:0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--card);padding:14px 0;border-top:1px solid var(--line)}
+#toast{position:fixed;right:20px;bottom:96px;max-width:min(360px,90vw);margin:0;padding:12px 16px;border-radius:10px;background:var(--card);border:2px solid var(--ok);box-shadow:0 8px 30px #0006}#toast.bad{border-color:var(--bad)}
+@media(min-width:761px){aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+@media(max-width:760px){.cols{grid-template-columns:1fr;padding:12px}.pic{grid-template-columns:1fr}.card{padding:16px}header{padding:12px;gap:10px}header b{font-size:13px}}
+</style></head><body>
+<main id="gate" hidden><form id="login" class="card"><img src="/z5meta-logo.png" alt="Z5META"><h1>Sign in to your blog</h1><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><label class="check"><input type="checkbox" id="show"> Show password</label><button class="main">Sign in</button><a href="/">Back to website</a></form></main>
+<div id="dash" hidden><header><a href="/"><img src="/z5meta-logo.png" alt="Z5META home"></a><b>Blog dashboard</b><a href="/blog/" target="_blank" rel="noopener">View blog</a><button id="out" type="button">Sign out</button></header>
+<div class="cols"><aside><button id="new" type="button" class="main">New post</button><ul id="list"></ul></aside>
+<form id="f" class="card"><h1 id="head">New post</h1>
+<label>Title<input name="title" required maxlength="160"></label>
+<label>Link suffix<input name="slug" required maxlength="80"><small id="url"></small></label>
+<label>Description<textarea name="content" rows="12" placeholder="Write your article. Leave a blank line between paragraphs. Start a line with ## for a heading."></textarea><small id="words"></small></label>
+<label id="drop">Upload pictures<span>Click here or drag pictures in</span><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<ul id="imgs"></ul>
+<div class="bar"><button class="main" id="save" value="published">Publish</button><button id="draft" value="draft">Save draft</button><a id="see" target="_blank" rel="noopener">View post</a><button type="button" id="del" class="danger">Delete</button></div></form></div></div>
+<p id="toast" role="status" hidden></p>
+<script src="/js-firebase-config.js"></script>
 <script>
-const $=i=>document.getElementById(i),f=$('f');let id,imgs=[];
-const el=(t,p={})=>Object.assign(document.createElement(t),p),say=m=>{$('msg').textContent=m;$('msg').scrollIntoView({block:'nearest'})};
-async function api(body){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json().catch(()=>({error:'Server unavailable.'}));if(!r.ok){if(r.status===401)view(false);throw Error(d.error)}return d}
-const view=on=>{$('dash').hidden=!on;$('login').hidden=on};
-const run=fn=>async ev=>{ev?.preventDefault?.();try{await fn(ev)}catch(x){say(x.message)}};
-function draw(){$('imgs').replaceChildren(...imgs.map((m,n)=>{const s=el('fieldset');s.append(el('legend',{textContent:n?'Image '+(n+1):'Featured image'}),el('img',{src:m.preview||'/'+m.path,alt:m.alt||'Preview'}));
-for(const[k,l]of[['alt','ALT text (unique)'],['caption','Caption'],['description','Image description']]){const x=el('label',{textContent:l});x.append(el('input',{value:m[k]||'',oninput:e=>m[k]=e.target.value}));s.append(x)}
-if(n)s.append(el('button',{type:'button',textContent:'Make featured',onclick:()=>{imgs.unshift(...imgs.splice(n,1));draw()}}));s.append(el('button',{type:'button',textContent:'Remove image',onclick:()=>{imgs.splice(n,1);draw()}}));return s}))}
-function edit(p){id=p?.id;f.reset();imgs=(p?.images||[]).map(m=>({...m}));for(const k of['title','slug','category','summary','content','seoTitle','metaDescription','status'])if(p)f[k].value=p[k]||'';draw()}
-async function list(){const{posts}=await api({action:'list'});view(true);$('list').replaceChildren(...posts.map(p=>{const r=el('div',{className:'row'});r.append(el('span',{textContent:`${p.title} (${p.status})`}),el('button',{textContent:'Edit',onclick:()=>edit(p)}),el('button',{textContent:'Delete',onclick:run(async e=>{const b=e.target;if(b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}await api({action:'delete',id:p.id});say('Deleted.');edit();await list()})}));return r}))}
-$('login').onsubmit=run(async()=>{const l=$('login');await api({action:'login',username:l.username.value,password:l.password.value,token:l.token.value});l.reset();say('');await list()});
-$('out').onclick=run(async()=>{await api({action:'logout'});edit();view(false)});
-$('new').onclick=()=>edit();
-f.title.oninput=()=>{if(!id)f.slug.value=f.title.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')};
-$('files').onchange=run(async e=>{for(const file of e.target.files){if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>3e6){say(file.name+': use JPG, PNG, WebP or GIF under 3 MB.');continue}
-const preview=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}),i=new Image();i.src=preview;await i.decode();imgs.push({preview,w:i.naturalWidth,h:i.naturalHeight,alt:''})}e.target.value='';draw()});
-f.onsubmit=run(async()=>{if(imgs.some(m=>!m.alt.trim()))throw Error('Every image needs ALT text.');$('save').disabled=true;try{for(const m of imgs)if(m.preview&&!m.sha){say('Uploading images…');Object.assign(m,await api({action:'upload',name:m.alt,data:m.preview.split(',')[1]}))}
-const post=Object.fromEntries(new FormData(f));post.images=imgs.map(({preview,...m})=>m);id=(await api({action:'save',id,post})).id;imgs.forEach(m=>delete m.sha);say('Saved. The live site updates after Vercel finishes deploying.');await list()}finally{$('save').disabled=false}});
-list().catch(()=>view(false));
+const $=i=>document.getElementById(i),f=$('f');let id,imgs=[],posts=[],dirty=false,busy=false,manual=false;
+const KEY=FIREBASE.apiKey,DB=`projects/${FIREBASE.projectId}/databases/(default)/documents`,FS='https://firestore.googleapis.com/v1/';
+const excerpt=s=>{const x=s.replace(/^## /gm,'').replace(/\s+/g,' ').trim();return x.length>160?x.slice(0,157).replace(/\s+\S*$/,'')+'…':x};
+const fail=m=>{throw Error(m)},slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'');
+async function rq(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('z5t')},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(r.status===401){view(false);fail('Session ended. Sign in again.')}if(!r.ok)fail(d.error?.message||'Firebase refused the request. Check the rules.');return d}
+async function all(col){const out=[];let n='';do{const d=await rq(`${FS}${DB}/${col}?pageSize=300${n&&'&pageToken='+n}`);for(const x of d.documents||[])out.push(JSON.parse(x.fields.json.stringValue));n=d.nextPageToken||''}while(n);return out}
+async function api(b){
+if(b.action==='login'){if(KEY.startsWith('PASTE'))fail('Add your Firebase values to js-firebase-config.js first.');const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:b.username.trim()+'@z5meta.vercel.app',password:b.password,returnSecureToken:true})}),d=await r.json();if(!r.ok)fail(/TOO_MANY/.test(d.error.message)?'Too many attempts. Wait and try again.':'Wrong username or password.');sessionStorage.setItem('z5t',d.idToken);return{}}
+if(b.action==='logout'){sessionStorage.removeItem('z5t');return{}}
+if(!sessionStorage.getItem('z5t'))fail('Sign in to continue.');
+if(b.action==='upload'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(b.data)))].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join(''),path=`blog-img-${slugify(b.name)||'z5meta'}-${h}.jpg`;await rq(`${FS}${DB}/images/${path}`,'PATCH',{fields:{data:{bytesValue:b.data}}});return{path,sha:1}}
+const posts=[...await all('posts'),...await all('drafts')];
+if(b.action==='list')return{posts};
+const prev=posts.find(p=>p.id===b.id),others=posts.filter(p=>p!==prev),writes=[];let next;
+if(b.action==='save'){const v=b.post,t=k=>(v[k]||'').trim().replace(/\r/g,''),now=new Date().toISOString();
+next={id:t('slug'),slug:t('slug'),title:t('title'),category:prev?.category||'General',content:t('content'),summary:excerpt(t('content')),status:v.status,images:v.images.map(({path,w,h,alt,caption,description})=>({path,w,h,alt:alt.trim(),caption,description})),updated:now,published:prev?.published||(v.status==='published'?now:undefined)};
+if(!next.title)fail('Add a title.');if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(next.slug))fail('Slug can use lowercase letters, numbers and single hyphens.');
+if(next.status==='published'&&(!next.content||!next.images.length))fail('Publishing needs a description and at least one picture.');
+if(others.some(p=>p.slug===next.slug))fail('That slug is already used.');
+const alts=others.flatMap(p=>p.images.map(m=>m.alt.toLowerCase()));for(const m of next.images){if(alts.includes(m.alt.toLowerCase()))fail('ALT text must be unique: '+m.alt);alts.push(m.alt.toLowerCase())}}
+const target=next&&`${DB}/${next.status==='published'?'posts':'drafts'}/${next.id}`;
+if(prev){for(const c of['posts','drafts'])if(`${DB}/${c}/${prev.id}`!==target)writes.push({delete:`${DB}/${c}/${prev.id}`});
+const used=[...others,...(next?[next]:[])].flatMap(p=>p.images.map(m=>m.path));for(const m of prev.images)if(!used.includes(m.path))writes.push({delete:`${DB}/images/${m.path}`})}
+if(next)writes.push({update:{name:target,fields:{json:{stringValue:JSON.stringify(next)}}}});
+await rq(`${FS}${DB}:commit`,'POST',{writes});return{id:next?.id}}
+const view=on=>{$('dash').hidden=!on;$('gate').hidden=on};
+const say=(m,bad)=>{const t=$('toast');clearTimeout(say.t);t.textContent=m;t.className=bad?'bad':'';t.hidden=!m;if(!bad&&!busy)say.t=setTimeout(()=>t.hidden=true,5000)};
+const run=fn=>async e=>{e?.preventDefault?.();try{await fn(e)}catch(x){say(x.message,true)}};
+const el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.append(...c);return n};
+const leave=()=>!dirty||confirm('You have unsaved changes. Leave without saving?');
+function count(){const s=f.slug.value,p=posts.find(p=>p.id===id);$('url').textContent=location.host+'/blog/'+(s||'…')+'/'+(p?.status==='published'&&s!==p.slug?'. Changing this breaks links to the old address.':'');const n=f.content.value.split(/\s+/).filter(Boolean).length;$('words').textContent=n+(n===1?' word':' words')}
+function draw(){$('imgs').replaceChildren(...imgs.map((m,n)=>{const tools=el('div',{className:'row'});const btn=(text,fn)=>tools.append(el('button',{type:'button',textContent:text,onclick:()=>{fn();dirty=true;draw()}}));if(n)btn('Make cover',()=>imgs.unshift(...imgs.splice(n,1)));btn('Remove',()=>imgs.splice(n,1));
+return el('li',{className:'pic'},el('img',{src:m.preview||'/'+m.path,alt:''}),el('div',{},el('b',{textContent:n?'Picture '+(n+1):'Cover picture'}),el('label',{},'ALT text',el('input',{value:m.alt||'',maxLength:200,placeholder:'Describe what this picture shows',oninput:e=>{m.alt=e.target.value;e.target.classList.remove('miss')}})),tools))}))}
+function side(){$('list').replaceChildren(...[...posts].sort((a,b)=>b.updated.localeCompare(a.updated)).map(p=>el('li',{},el('button',{type:'button',className:'item'+(p.id===id?' on':''),onclick:()=>{if(!busy&&leave())edit(p)}},p.images[0]?el('img',{src:'/'+p.images[0].path,alt:''}):el('i'),el('span',{},el('b',{textContent:p.title}),el('small',{className:p.status,textContent:(p.status==='published'?'Published ':'Draft ')+p.updated.slice(0,10)}))))));if(!posts.length)$('list').append(el('li',{},el('small',{textContent:'No posts yet. Write your first one.'})))}
+function edit(p){id=p?.id;f.reset();manual=false;imgs=(p?.images||[]).map(m=>({...m}));if(p){f.title.value=p.title;f.slug.value=p.slug;f.content.value=p.content||p.summary||''}
+const live=p?.status==='published';$('head').textContent=p?'Edit post':'New post';$('del').hidden=!p;$('see').hidden=!live;if(live)$('see').href='/blog/'+p.slug+'/';$('save').textContent=live?'Update post':'Publish';$('draft').textContent=live?'Unpublish to draft':'Save draft';dirty=false;draw();count();side()}
+const refresh=async()=>{posts=(await api({action:'list'})).posts;side()};
+const start=async()=>{await refresh();view(true);if(!dirty)edit()};
+const lock=v=>{busy=v;document.querySelectorAll('#f button,#new,#files').forEach(b=>b.disabled=v)};
+async function add(files){for(const file of files){if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){say(file.name+': use JPG, PNG, WebP or GIF.',true);continue}
+const bm=await createImageBitmap(file),c=document.createElement('canvas');let k=Math.min(1,1600/Math.max(bm.width,bm.height)),q=.85,preview;
+do{c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);preview=c.toDataURL('image/jpeg',q);k*=.85;q-=.05}while(preview.length>1e6&&q>.4);
+imgs.push({preview,w:c.width,h:c.height,alt:''});dirty=true;draw()}}
+$('files').onchange=run(async e=>{await add(e.target.files);e.target.value=''});
+const z=$('drop');z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=run(async e=>{z.classList.remove('over');if(!busy)await add(e.dataTransfer.files)});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+f.oninput=e=>{dirty=true;if(e.target===f.slug)manual=true;if(e.target===f.title&&!id&&!manual)f.slug.value=slugify(f.title.value);count()};
+f.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()};
+f.onsubmit=run(async ev=>{if(busy)return;const status=ev.submitter?.value||'draft',slug=f.slug.value.trim();
+const miss=[...$('imgs').querySelectorAll('input')].find(i=>!i.value.trim());if(miss){miss.classList.add('miss');miss.focus();throw Error('Add ALT text to every picture.')}
+if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))throw Error('Link suffix can use lowercase letters, numbers and single hyphens.');
+if(posts.some(p=>p.id!==id&&p.slug===slug))throw Error('That link suffix is already used.');
+if(status==='published'&&(!f.content.value.trim()||!imgs.length))throw Error('Publishing needs a description and at least one picture.');
+lock(true);try{for(const[n,m]of imgs.entries())if(m.preview&&!m.sha){say(`Uploading picture ${n+1} of ${imgs.length}…`);Object.assign(m,await api({action:'upload',name:m.alt,data:m.preview.split(',')[1]}))}
+say('Saving…');id=(await api({action:'save',id,post:{title:f.title.value,slug,content:f.content.value,status,images:imgs}})).id;dirty=false;await refresh();edit(posts.find(p=>p.id===id));busy=false;say(status==='published'?'Published. It shows on the blog within about a minute.':'Draft saved.')}finally{lock(false)}});
+$('del').onclick=run(async()=>{if(busy||!confirm('Delete this post and its pictures? This cannot be undone.'))return;await api({action:'delete',id});dirty=false;await refresh();edit();say('Post deleted.')});
+$('login').onsubmit=run(async()=>{const l=$('login'),b=l.querySelector('button');b.disabled=true;try{await api({action:'login',username:l.username.value,password:l.password.value});l.reset();l.password.type='password';say('');await start()}finally{b.disabled=false}});
+$('show').onchange=e=>$('login').password.type=e.target.checked?'text':'password';
+$('out').onclick=run(async()=>{if(!leave())return;await api({action:'logout'});dirty=false;edit();say('');view(false)});
+$('new').onclick=()=>{if(leave()){edit();f.title.focus()}};
+start().catch(()=>view(false));
 </script></body></html>

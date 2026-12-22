@@ -1,3 +1,3 @@
 {"version":2,
-"builds":[{"src":"blog-api.js","use":"@vercel/node"},{"src":"*.{html,css,png,jpg,jpeg,webp,gif,svg,xml,txt}","use":"@vercel/static"},{"src":"js-*.js","use":"@vercel/static"}],
-"routes":[{"src":"/api/admin","dest":"/blog-api.js"},{"src":"/dev/?","dest":"/dev.html"},{"src":"/blog/?","dest":"/blog.html"},{"src":"/blog/([a-z0-9-]+)/?","dest":"/post-$1.html"},{"handle":"filesystem"},{"src":"/.*","status":404,"dest":"/404.html"}]}
+"builds":[{"src":"blog-server.js","use":"@vercel/node"},{"src":"*.{html,css,png,jpg,jpeg,webp,gif,svg,xml,txt}","use":"@vercel/static"},{"src":"js-*.js","use":"@vercel/static"}],
+"routes":[{"src":"/blog/?","dest":"/blog-server.js"},{"src":"/blog/([a-z0-9-]+)/?","dest":"/blog-server.js?slug=$1"},{"src":"/blog-sitemap.xml","dest":"/blog-server.js?map=1"},{"src":"/(blog-img-[a-z0-9-]+.jpg)","dest":"/blog-server.js?img=$1"},{"src":"/dev/?","dest":"/dev.html"},{"handle":"filesystem"},{"src":"/.*","status":404,"dest":"/404.html"}]}

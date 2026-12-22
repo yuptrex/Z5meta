@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://z5meta.vercel.app/sitemap.xml
+Sitemap: https://z5meta.vercel.app/blog-sitemap.xml

@@ -1,15 +1,7 @@
-# Z5META blog setup
-
-## Settings
-No environment variables to add. In Vercel, keep access to System Environment Variables turned on, and deploy from the GitHub repository.
-
-At /dev/ sign in with your username, password and a GitHub fine-grained token (this repository only, Contents: read and write). The token stays in a secure cookie for 7 days. Keep the repository private.
-
-## Deploy
-1. Back up the repository, then upload the CONTENTS of Z5meta-main to its root, including vercel.json (no folders needed). Commit and push.
-2. Create the token on GitHub (Settings > Developer settings), from the account connected to Vercel.
-3. In Vercel use framework preset Other with no build command, then redeploy.
-4. Open /dev/, sign in, publish a test post, wait for the deployment, then check /blog/ and /sitemap.xml.
-5. In Google Search Console submit sitemap.xml.
-
-After the first post, pull from GitHub before editing locally, so you do not overwrite blog files.
+# Blog setup (Firebase, free Spark plan)
+1. console.firebase.google.com > create a project.
+2. Build > Authentication > Get started > enable Email/Password. Users > Add user: devz5meta@z5meta.vercel.app with a long password. Then Settings > User actions: turn off sign-up.
+3. Build > Firestore Database > Create database (production mode). Rules tab: paste firestore.rules, then Publish.
+4. Project settings > General > add a Web app. Copy apiKey and projectId into js-firebase-config.js.
+5. Upload all files to the GitHub repository root. Vercel redeploys.
+6. Sign in at /dev/ with devz5meta. In Search Console submit sitemap.xml and blog-sitemap.xml.

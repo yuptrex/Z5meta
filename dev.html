@@ -1,19 +1,27 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Z5META DEV Studio · Private Publishing</title><meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="stylesheet" href="/dev.css"></head><body><main class="dev-shell">
-<header class="dev-top"><a href="/" class="brand">Z5META <span>DEV STUDIO</span></a><a href="/blog/" class="back">View public blog ↗</a></header>
-<section id="loginPanel" class="panel login-panel"><div class="orb">✦</div><p class="eyebrow">PRIVATE WORKSPACE</p><h1>Welcome back.</h1><p class="muted">Sign in to manage the Z5META journal.</p>
-<form id="loginForm"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Secure sign in <span>→</span></button><p id="loginMsg" class="message" role="status"></p></form></section>
-<section id="editorPanel" hidden><div class="dash-head"><div><p class="eyebrow">CONTENT WORKSPACE</p><h1>Publish a story<span>.</span></h1><p class="muted">Create a permanent, search-friendly article for Z5META.</p></div><button id="logout" class="quiet">Sign out</button></div>
-<form id="postForm" class="panel editor">
-<div class="field-grid"><label>Article title<input name="title" maxlength="110" placeholder="A clear, useful article title" required></label><label>Category<input name="category" maxlength="45" placeholder="Web Development" required></label></div>
-<label>Short description<textarea name="description" maxlength="240" rows="2" placeholder="Explain what readers will learn…" required></textarea></label>
-<label>Featured image<input id="image" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG or WebP · up to 3 MB · use an image you own or have permission to publish.</small></label>
-<div id="imagePreview" class="preview" hidden><img id="previewImg" alt="Selected featured image preview"><span id="fileName"></span></div>
-<label>Featured image alternative text<input name="alt" maxlength="160" placeholder="Describe what the image shows" required></label>
-<label>Additional article images<input id="extraImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Upload more images to display inside this article and include each image URL in the image sitemap. Combined size of all images must stay under 2.8 MB; up to 8 additional images.</small></label>
-<label>Additional image descriptions<textarea id="extraAlts" rows="3" placeholder="One accurate image description per line, in the same order as the uploaded images."></textarea><small>Write one descriptive alt text per uploaded image. Do not stuff keywords.</small></label>
-<label>Article content<textarea name="content" rows="13" placeholder="Write your article here. Use blank lines between paragraphs.&#10;&#10;You can use ## Heading for section headings." required></textarea><small>Plain text with optional ## headings. This is safely converted into article HTML.</small></label>
-<div class="publish-row"><p id="publishMsg" class="message" role="status">Publishing creates an individual HTML page and updates the blog listing and sitemap.</p><button class="primary" id="publishBtn" type="submit">Publish article ↗</button></div>
-</form></section></main><script src="/dev.js" defer></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DEV | Z5META</title><link rel="stylesheet" href="/css-site.css"><link rel="stylesheet" href="/blog.css"></head><body><main class="bm ed">
+<p><a href="/">Back to Z5META</a></p><p id="msg" role="status"></p>
+<form id="login" hidden><h1>DEV sign in</h1><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><label>GitHub token<input name="token" type="password" autocomplete="off" required></label><button>Sign in</button></form>
+<section id="dash" hidden><h1>Blog dashboard</h1><div class="row"><button id="new">New post</button><button id="out">Sign out</button></div><div id="list"></div>
+<form id="f"><label>Title<input name="title" required></label><label>URL slug<input name="slug" required></label><label>Category<input name="category"></label><label>Description<textarea name="summary" rows="3"></textarea></label><label>Full content (blank line between paragraphs, ## for headings)<textarea name="content" rows="14"></textarea></label><label>SEO title<input name="seoTitle" maxlength="70"></label><label>Meta description<textarea name="metaDescription" maxlength="170"></textarea></label>
+<label>Add images (the first is featured)<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label><div id="imgs"></div><label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label><button id="save">Save post</button></form></section></main>
+<script>
+const $=i=>document.getElementById(i),f=$('f');let id,imgs=[];
+const el=(t,p={})=>Object.assign(document.createElement(t),p),say=m=>{$('msg').textContent=m;$('msg').scrollIntoView({block:'nearest'})};
+async function api(body){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json().catch(()=>({error:'Server unavailable.'}));if(!r.ok){if(r.status===401)view(false);throw Error(d.error)}return d}
+const view=on=>{$('dash').hidden=!on;$('login').hidden=on};
+const run=fn=>async ev=>{ev?.preventDefault?.();try{await fn(ev)}catch(x){say(x.message)}};
+function draw(){$('imgs').replaceChildren(...imgs.map((m,n)=>{const s=el('fieldset');s.append(el('legend',{textContent:n?'Image '+(n+1):'Featured image'}),el('img',{src:m.preview||'/'+m.path,alt:m.alt||'Preview'}));
+for(const[k,l]of[['alt','ALT text (unique)'],['caption','Caption'],['description','Image description']]){const x=el('label',{textContent:l});x.append(el('input',{value:m[k]||'',oninput:e=>m[k]=e.target.value}));s.append(x)}
+if(n)s.append(el('button',{type:'button',textContent:'Make featured',onclick:()=>{imgs.unshift(...imgs.splice(n,1));draw()}}));s.append(el('button',{type:'button',textContent:'Remove image',onclick:()=>{imgs.splice(n,1);draw()}}));return s}))}
+function edit(p){id=p?.id;f.reset();imgs=(p?.images||[]).map(m=>({...m}));for(const k of['title','slug','category','summary','content','seoTitle','metaDescription','status'])if(p)f[k].value=p[k]||'';draw()}
+async function list(){const{posts}=await api({action:'list'});view(true);$('list').replaceChildren(...posts.map(p=>{const r=el('div',{className:'row'});r.append(el('span',{textContent:`${p.title} (${p.status})`}),el('button',{textContent:'Edit',onclick:()=>edit(p)}),el('button',{textContent:'Delete',onclick:run(async e=>{const b=e.target;if(b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}await api({action:'delete',id:p.id});say('Deleted.');edit();await list()})}));return r}))}
+$('login').onsubmit=run(async()=>{const l=$('login');await api({action:'login',username:l.username.value,password:l.password.value,token:l.token.value});l.reset();say('');await list()});
+$('out').onclick=run(async()=>{await api({action:'logout'});edit();view(false)});
+$('new').onclick=()=>edit();
+f.title.oninput=()=>{if(!id)f.slug.value=f.title.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')};
+$('files').onchange=run(async e=>{for(const file of e.target.files){if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>3e6){say(file.name+': use JPG, PNG, WebP or GIF under 3 MB.');continue}
+const preview=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)}),i=new Image();i.src=preview;await i.decode();imgs.push({preview,w:i.naturalWidth,h:i.naturalHeight,alt:''})}e.target.value='';draw()});
+f.onsubmit=run(async()=>{if(imgs.some(m=>!m.alt.trim()))throw Error('Every image needs ALT text.');$('save').disabled=true;try{for(const m of imgs)if(m.preview&&!m.sha){say('Uploading images…');Object.assign(m,await api({action:'upload',name:m.alt,data:m.preview.split(',')[1]}))}
+const post=Object.fromEntries(new FormData(f));post.images=imgs.map(({preview,...m})=>m);id=(await api({action:'save',id,post})).id;imgs.forEach(m=>delete m.sha);say('Saved. The live site updates after Vercel finishes deploying.');await list()}finally{$('save').disabled=false}});
+list().catch(()=>view(false));
+</script></body></html>

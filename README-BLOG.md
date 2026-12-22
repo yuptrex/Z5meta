@@ -1,6 +1,6 @@
 # Blog setup (Firebase, free Spark plan)
 1. console.firebase.google.com > create a project.
-2. Build > Authentication > Get started > enable Email/Password. Users > Add user: devz5meta@z5meta.vercel.app with a long password. Then Settings > User actions: turn off sign-up.
+2. No Firebase Authentication needed. The dev login is inside dev.html.
 3. Build > Firestore Database > Create database (production mode). Rules tab: paste firestore.rules, then Publish.
 4. Project settings > General > add a Web app. Copy apiKey and projectId into js-firebase-config.js.
 5. Upload all files to the GitHub repository root. Vercel redeploys.

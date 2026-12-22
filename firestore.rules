@@ -1,9 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() { return request.auth != null && request.auth.token.email == 'devz5meta@z5meta.vercel.app'; }
-    match /posts/{id} { allow read: if true; allow write: if admin(); }
-    match /drafts/{id} { allow read, write: if admin(); }
-    match /images/{id} { allow get: if true; allow list, write: if admin(); }
+    // No Firebase login, so these are open to anyone on the internet.
+    match /posts/{id} { allow read, write: if true; }
+    match /drafts/{id} { allow read, write: if true; }
+    match /images/{id} { allow read, write: if true; }
+    // Visit counter: anyone can read it, and can only add 1.
+    match /stats/visits {
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == 1;
+      allow update: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == resource.data.count + 1;
+    }
   }
 }

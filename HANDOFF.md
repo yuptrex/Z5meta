@@ -205,3 +205,10 @@ class + `data-nav-link` targets in both the topbar and tabbar nav.
 
 ### v3.2 image slots (optional, transparent PNGs at repo root)
 img-hero.png (home hero), og-image.jpg (link preview, wired on all pages), img-about.png (about page), img-cuga.png, img-csknights.png, img-callu.png (project cards). If a file is missing the image removes itself — nothing breaks. Facts strip added on About.
+
+## Dev login change
+- Firebase Auth removed. Username and password are checked inside dev.html.
+- firestore.rules now allows public read and write (required without Auth). Zameer asked for the in-HTML login.
+
+## Visit counter
+- js-visits.js shows a small count in the footer (Firestore stats/visits). Rules updated.

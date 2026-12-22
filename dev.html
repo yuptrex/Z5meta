@@ -37,15 +37,16 @@ header{display:flex;gap:16px;align-items:center;padding:12px 24px;border-bottom:
 <script src="/js-firebase-config.js"></script>
 <script>
 const $=i=>document.getElementById(i),f=$('f');let id,imgs=[],posts=[],dirty=false,busy=false,manual=false;
+const USER='devz5meta',PASS='devzameer';
 const KEY=FIREBASE.apiKey,DB=`projects/${FIREBASE.projectId}/databases/(default)/documents`,FS='https://firestore.googleapis.com/v1/';
 const excerpt=s=>{const x=s.replace(/^## /gm,'').replace(/\s+/g,' ').trim();return x.length>160?x.slice(0,157).replace(/\s+\S*$/,'')+'…':x};
 const fail=m=>{throw Error(m)},slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'');
-async function rq(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('z5t')},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(r.status===401){view(false);fail('Session ended. Sign in again.')}if(!r.ok)fail(d.error?.message||'Firebase refused the request. Check the rules.');return d}
+async function rq(url,method='GET',body){const r=await fetch(url+(url.includes('?')?'&':'?')+'key='+KEY,{method,headers:{'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(r.status===403)fail('Database refused access. Publish the new firestore.rules in Firebase.');if(!r.ok)fail(d.error?.message||'Firebase refused the request. Check the rules.');return d}
 async function all(col){const out=[];let n='';do{const d=await rq(`${FS}${DB}/${col}?pageSize=300${n&&'&pageToken='+n}`);for(const x of d.documents||[])out.push(JSON.parse(x.fields.json.stringValue));n=d.nextPageToken||''}while(n);return out}
 async function api(b){
-if(b.action==='login'){if(KEY.startsWith('PASTE'))fail('Add your Firebase values to js-firebase-config.js first.');const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:b.username.trim()+'@z5meta.vercel.app',password:b.password,returnSecureToken:true})}),d=await r.json();if(!r.ok)fail(/TOO_MANY/.test(d.error.message)?'Too many attempts. Wait and try again.':'Wrong username or password.');sessionStorage.setItem('z5t',d.idToken);return{}}
-if(b.action==='logout'){sessionStorage.removeItem('z5t');return{}}
-if(!sessionStorage.getItem('z5t'))fail('Sign in to continue.');
+if(b.action==='login'){if(b.username.trim().toLowerCase()!==USER||b.password!==PASS)fail('Wrong username or password.');sessionStorage.setItem('z5ok','1');return{}}
+if(b.action==='logout'){sessionStorage.removeItem('z5ok');return{}}
+if(sessionStorage.getItem('z5ok')!=='1')fail('Sign in to continue.');
 if(b.action==='upload'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(b.data)))].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join(''),path=`blog-img-${slugify(b.name)||'z5meta'}-${h}.jpg`;await rq(`${FS}${DB}/images/${path}`,'PATCH',{fields:{data:{bytesValue:b.data}}});return{path,sha:1}}
 const posts=[...await all('posts'),...await all('drafts')];
 if(b.action==='list')return{posts};

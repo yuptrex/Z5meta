@@ -120,3 +120,10 @@ footer{padding:48px 0 36px;background:var(--bg2);border-top:1px solid var(--line
   .logo-image { width: 46px; height: 46px; }
   .logo-image-footer { width: 58px; height: 58px; }
 }
+
+/* home portrait: clean rectangular frame, whole photo visible */
+.pf .bl,.pf .fl,.pf .ph::before,.pf .ph::after{display:none}
+.pf .me{display:block;height:auto;aspect-ratio:960/1050;padding:6px;border:3px solid transparent;border-radius:28px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(150deg,var(--blue),var(--vio),var(--pink)) border-box;box-shadow:var(--sh)}
+.pf .glass{position:relative;inset:auto;margin-top:16px}
+.prose a{color:var(--b2)}
+.prose ul{color:var(--mut);margin:0 0 18px;padding-left:20px}.prose li{margin-bottom:8px}
